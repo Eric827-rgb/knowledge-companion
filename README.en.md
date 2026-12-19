@@ -23,6 +23,23 @@ After [installation](#installation), try one of these prompts in a new Codex cha
 
 **Companion mode** lasts for the current chat. Using a term alone doesn’t count as evidence that you misunderstand it. Silent mode skips extra study notes but still flags issues that affect the task at hand. Say “Pause companion mode” at any time.
 
+## Dynamic learner profile
+
+Ask `$knowledge-companion Explain a stack`. If Codex recalls that you’ve been building an editor, the example might walk through undoing three edits. If you say you’re working on a parser today, the example can switch to matching parentheses. If you needed a hint last time, the next exercise can check the same idea in a new setting before offering help.
+
+The skill uses relevant context Codex makes available, including recalled preferences and recent tasks. When the host offers an authorized memory search, the skill can look for specific prior examples or difficulties. Recall varies by session and settings. The skill cannot browse every past chat. Without relevant context, it starts with an everyday example.
+
+| Try saying | What changes |
+| --- | --- |
+| `$knowledge-companion Show my learner profile` | See confirmed context, tentative guesses and evidence from practice. |
+| `Why did you pick this example?` | See which clues influenced the explanation. |
+| `Use a cooking example just this once.` | Change this explanation without changing long-term preferences. |
+| `I’ve moved from game development to audio editing. Update my profile.` | Correct the working context and update the configured library if writable. |
+| `Use only this chat.` | Ignore prior memory and skip library reads and writes. |
+| `Don't save this session.` | Use available context without writing skill files. Codex memory settings remain unchanged. |
+
+An [optional local library](#optional-local-library) keeps three separate Markdown records as evidence becomes available. The default filenames are `学习画像.md` for lasting preferences, `研究背景.md` for current work or study goals, and `知识掌握状态.md` for demonstrated skills, hints needed and the next exercise. Inferences stay in the current chat unless you ask to save them as tentative. Existing notes still work.
+
 ## More examples
 
 ### 1. Game development · Compare two ideas in a familiar setting
@@ -91,7 +108,7 @@ Open a new chat and try `$knowledge-companion Give me a flashcard on opportunity
 
 ## Optional local library
 
-By default, the skill keeps study notes in the current conversation. To save them, specify a writable personal directory in chat. To reuse that location across chats, create a file named `.library-path` in the installed skill directory. Put the absolute path to your library on a single line. Keep your personal library outside public repositories.
+Without a configured library, the skill can use available Codex memories but writes no local files. To save them, specify a writable personal directory in chat. To reuse that location across chats, create a file named `.library-path` in the installed skill directory. Put the absolute path to your library on a single line. Keep your personal library outside public repositories.
 
 On Windows, create `.library-path` beside `SKILL.md` using a text editor. Enter a path such as `C:\Users\Alex\Documents\Knowledge`, replacing `Alex` with your Windows user folder name. In Notepad, select **All files** when saving to avoid an extra `.txt` extension.
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "知识伙伴"
-  short_description: "用具体例子理解抽象概念，在日常对话中发现并整理值得补学的知识"
+  short_description: "结合当前任务、可用记忆和学习记录，选择合适的例子与练习"
   default_prompt: "用 $knowledge-companion 开启本次对话的伴随学习，优先回答我当前的问题。"

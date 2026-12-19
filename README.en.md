@@ -2,15 +2,11 @@
 
 [简体中文](README.md) · **English**
 
-A Codex skill for explaining familiar ideas in your own words and spotting gaps in your reasoning while you work.
+Knowledge Companion is a Codex skill for concepts you recognize but struggle to explain. It uses examples from your work and follow-up questions to check whether you can apply an idea in a new setting.
 
-## Why I built it
+During a task, companion mode collects questions worth revisiting so you can review them when you’re ready.
 
-I could follow a whole discussion about *manifolds* or *representations*. Then someone would ask, “How would you explain that?” and I’d have no idea where to start.
-
-Sometimes I didn’t even know what to ask. I could explain why a circle is one-dimensional. But when I saw a new equation with two adjustable parameters, I assumed the answer had to be two dimensions. It took a follow-up question to expose my mistake. What actually changes when I turn each knob?
-
-I wanted to make room for that kind of question in my everyday work. When I know what’s confusing me, I want to work through an example and try explaining it back. When I’m busy, I want to finish the task and come back later to the steps in my reasoning that deserve a closer look.
+[Worked example · Why do two parameters sometimes trace a line?](examples/manifold.en.md)
 
 ## Try it
 
@@ -27,27 +23,9 @@ After [installation](#installation), try one of these prompts in a new Codex cha
 
 **Companion mode** lasts for the current chat. Using a term alone doesn’t count as evidence that you misunderstand it. Silent mode skips extra study notes but still flags issues that affect the task at hand. Say “Pause companion mode” at any time.
 
-## Three examples
+## More examples
 
-These short, illustrative conversations show how the feedback changes with the task.
-
-### 1. Math · Find the step where your intuition breaks down
-
-> **Me** — `$knowledge-companion Quiz me on the intrinsic dimension of a manifold.`
->
-> **Companion** — A point has coordinates (a+b, 2(a+b), 3(a+b)). Both a and b can take any real value. Do the points fill a plane?
->
-> **Me** — I think so. There are two parameters.
->
-> **Companion** — Increase a by 1. Which way does the point move? Now try increasing b by 1 instead.
->
-> **Me** — Both move it by (1, 2, 3). I only need to know a+b. All the points lie on a line.
->
-> **Companion** — Now try (a+b, a−b, 2a). Do the two moves still point in the same direction?
-
-The follow-up gave me a concrete test for independence. The second problem checks whether I can apply that test on my own.
-
-### 2. Game development · Compare two ideas in a familiar setting
+### 1. Game development · Compare two ideas in a familiar setting
 
 > **You** — `$knowledge-companion I’m building a game. Explain stacks and queues using player commands.`
 >
@@ -55,7 +33,7 @@ The follow-up gave me a concrete test for independence. The second problem check
 >
 > **Companion** — The player hits undo twice, then redo once. Which action should come back? How would you store the undone actions?
 
-### 3. Product analytics · Write the update first, review the reasoning later
+### 2. Product analytics · Write the update first, review the reasoning later
 
 > **You** — `$knowledge-companion Turn on silent companion mode. We had 1,000 visits each week. Signups went from 40 to 50 after the redesign. Write a weekly update saying the redesign lifted our signup rate by 25%.`
 >

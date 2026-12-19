@@ -45,19 +45,55 @@
 
 ## 安装
 
-在 macOS 或 Linux 上首次安装可运行以下命令。已有同名技能时，最后一行会跳过复制。
+这个 Skill 只包含 Markdown 和 YAML 文件，无需安装 Python 或 Node.js。以下步骤使用 [Codex 官方文档中的个人技能目录](https://developers.openai.com/codex/skills/)。如果之前装在 `~/.codex/skills/` 且能正常使用，无需重复安装。
+
+### Windows · 文件资源管理器
+
+1. [下载 ZIP 压缩包](https://github.com/Eric827-rgb/knowledge-companion/archive/refs/heads/main.zip)，右键选择「全部解压缩」。
+2. 在文件资源管理器地址栏粘贴 `%USERPROFILE%\.agents\skills`。如果目录不存在，打开 `%USERPROFILE%`，依次新建 `.agents` 和其中的 `skills` 文件夹。
+3. 打开解压后的 `knowledge-companion-main`，把里面的 **`knowledge-companion` 子文件夹**复制到 `skills`。如果已有同名目录，请先保留原有配置。
+4. 确认能找到 `%USERPROFILE%\.agents\skills\knowledge-companion\SKILL.md`。
+
+### Windows · PowerShell
+
+与手动安装二选一。打开普通 PowerShell 窗口，粘贴下面的命令。无需 Git 或管理员权限。最后一行返回 `True` 表示已找到技能文件。
+
+```powershell
+$dest = Join-Path $HOME '.agents\skills\knowledge-companion'
+if (Test-Path -LiteralPath $dest) {
+    Write-Warning "Already installed or folder exists: $dest"
+} else {
+    $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString())) -ErrorAction Stop
+    $zip = Join-Path $work.FullName 'skill.zip'
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/Eric827-rgb/knowledge-companion/archive/refs/heads/main.zip' -OutFile $zip -ErrorAction Stop
+    Expand-Archive -LiteralPath $zip -DestinationPath $work.FullName -ErrorAction Stop
+    $src = Join-Path $work.FullName 'knowledge-companion-main\knowledge-companion'
+    if (!(Test-Path -LiteralPath (Join-Path $src 'SKILL.md'))) { throw 'SKILL.md missing' }
+    New-Item -ItemType Directory -Path (Split-Path $dest) -Force -ErrorAction Stop | Out-Null
+    Copy-Item -LiteralPath $src -Destination $dest -Recurse -ErrorAction Stop
+}
+Test-Path -LiteralPath (Join-Path $dest 'SKILL.md')
+```
+
+### macOS / Linux
+
+已安装 Git 时，在终端运行以下命令。
 
 ```sh
 git clone https://github.com/Eric827-rgb/knowledge-companion.git knowledge-companion-src
-mkdir -p ~/.codex/skills
-test ! -e ~/.codex/skills/knowledge-companion && cp -R knowledge-companion-src/knowledge-companion ~/.codex/skills/
+mkdir -p ~/.agents/skills
+test ! -e ~/.agents/skills/knowledge-companion && cp -R knowledge-companion-src/knowledge-companion ~/.agents/skills/
 ```
 
-也可以手动将仓库内的 [knowledge-companion/](knowledge-companion/) 子目录复制到 `~/.codex/skills/`。确认安装后能找到 `~/.codex/skills/knowledge-companion/SKILL.md`。打开新对话输入 `$knowledge-companion`，如果列表尚未刷新，重启 Codex。
+### 在 Codex 中验证
+
+打开新对话，输入 `$knowledge-companion 给“机会成本”做一张闪卡`。如果找不到技能，重启 Codex 并检查是否多套了一层文件夹。如果在 WSL 内运行 Codex，请在对应的 Linux 环境中按 Linux 步骤安装。
 
 ## 可选的本地知识库
 
 默认只在当前对话中整理。想保留卡片时，可以在对话中指定一个有写入权限的个人目录。若想跨对话沿用，在安装后的技能目录中创建 `.library-path`，其中只写一行个人知识库的绝对路径。请把个人库放在公开仓库之外。
+
+Windows 用户可以用记事本在 `SKILL.md` 旁新建 `.library-path`，内容例如 `C:\Users\Alex\Documents\Knowledge`。请把 `Alex` 换成实际用户文件夹名。另存时选择「所有文件」，避免自动加上 `.txt`。
 
 配置后，知识伙伴会按需维护 Markdown 卡片、待学习清单和学习画像。说“本次不保存”即可临时关闭写入。它没有后台服务，也不会自动监听其他对话。
 

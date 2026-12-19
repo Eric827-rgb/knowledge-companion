@@ -45,19 +45,55 @@ After [installation](#installation), try one of these prompts in a new Codex cha
 
 ## Installation
 
-For a first install on macOS or Linux, run the following commands. The last line skips the copy if a skill with the same name already exists.
+This skill contains Markdown and YAML files. No Python or Node.js runtime is required. The instructions use the [Codex personal skills directory](https://developers.openai.com/codex/skills/). If your existing installation under `~/.codex/skills/` already works, skip the second copy.
+
+### Windows · File Explorer
+
+1. [Download the ZIP](https://github.com/Eric827-rgb/knowledge-companion/archive/refs/heads/main.zip) and choose **Extract All**.
+2. Paste `%USERPROFILE%\.agents\skills` into File Explorer’s address bar. If needed, create the `.agents` and `skills` folders under `%USERPROFILE%`.
+3. Inside `knowledge-companion-main`, copy the inner `knowledge-companion` folder into `skills`. Keep any existing installation intact.
+4. Check that `%USERPROFILE%\.agents\skills\knowledge-companion\SKILL.md` exists.
+
+### Windows · PowerShell
+
+Alternatively, run this in a regular PowerShell window. No Git or administrator privileges are needed. The last line returns `True` when the skill file exists.
+
+```powershell
+$dest = Join-Path $HOME '.agents\skills\knowledge-companion'
+if (Test-Path -LiteralPath $dest) {
+    Write-Warning "Already installed or folder exists: $dest"
+} else {
+    $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString())) -ErrorAction Stop
+    $zip = Join-Path $work.FullName 'skill.zip'
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/Eric827-rgb/knowledge-companion/archive/refs/heads/main.zip' -OutFile $zip -ErrorAction Stop
+    Expand-Archive -LiteralPath $zip -DestinationPath $work.FullName -ErrorAction Stop
+    $src = Join-Path $work.FullName 'knowledge-companion-main\knowledge-companion'
+    if (!(Test-Path -LiteralPath (Join-Path $src 'SKILL.md'))) { throw 'SKILL.md missing' }
+    New-Item -ItemType Directory -Path (Split-Path $dest) -Force -ErrorAction Stop | Out-Null
+    Copy-Item -LiteralPath $src -Destination $dest -Recurse -ErrorAction Stop
+}
+Test-Path -LiteralPath (Join-Path $dest 'SKILL.md')
+```
+
+### macOS / Linux
+
+With Git installed, run the following in a terminal.
 
 ```sh
 git clone https://github.com/Eric827-rgb/knowledge-companion.git knowledge-companion-src
-mkdir -p ~/.codex/skills
-test ! -e ~/.codex/skills/knowledge-companion && cp -R knowledge-companion-src/knowledge-companion ~/.codex/skills/
+mkdir -p ~/.agents/skills
+test ! -e ~/.agents/skills/knowledge-companion && cp -R knowledge-companion-src/knowledge-companion ~/.agents/skills/
 ```
 
-You can also copy the [knowledge-companion/](knowledge-companion/) subdirectory into `~/.codex/skills/` manually. Check that `~/.codex/skills/knowledge-companion/SKILL.md` exists. Type `$knowledge-companion` in a new chat. If the skill doesn’t appear, restart Codex.
+### Verify in Codex
+
+Open a new chat and try `$knowledge-companion Give me a flashcard on opportunity cost.` If the skill is missing, restart Codex and check for an extra folder level. If you run Codex inside WSL, follow the Linux steps in that distribution instead.
 
 ## Optional local library
 
 By default, the skill keeps study notes in the current conversation. To save them, specify a writable personal directory in chat. To reuse that location across chats, create a file named `.library-path` in the installed skill directory. Put the absolute path to your library on a single line. Keep your personal library outside public repositories.
+
+On Windows, create `.library-path` beside `SKILL.md` using a text editor. Enter a path such as `C:\Users\Alex\Documents\Knowledge`, replacing `Alex` with your Windows user folder name. In Notepad, select **All files** when saving to avoid an extra `.txt` extension.
 
 With a library configured, the skill maintains Markdown cards, a review list, and a learner profile as needed. Say “Don’t save anything this time” to skip writing files. There’s no background service or automatic monitoring of other conversations.
 
